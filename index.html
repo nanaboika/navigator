@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мама, я хочу быть космонавтом! - Экспресс-диагностика карьеры 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&family=Russo+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0D1F2D;
+      --cream: #F2E6D0;
+      --terracotta: #D6491E;
+      --terracotta-dark: #B53B15;
+      --teal: #235368;
+      --teal-light: #2F647A;
+      --gold: #C59A4B;
+      --ink: #0D1F2D;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--cream);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(47, 100, 122, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(214, 73, 30, 0.18) 0%, transparent 40%),
+        repeating-linear-gradient(
+          -25deg,
+          rgba(242, 230, 208, 0.028) 0px,
+          rgba(242, 230, 208, 0.028) 2px,
+          transparent 2px,
+          transparent 28px
+        );
+    }
+
+    .font-poster {
+      font-family: 'Oswald', 'Russo One', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .font-russo {
+      font-family: 'Russo One', 'Oswald', sans-serif;
+      text-transform: uppercase;
+    }
+
+    .font-mono-tech {
+      font-family: 'Space Mono', monospace;
+    }
+
+    .poster-card {
+      background-color: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 6px 6px 0px var(--terracotta);
+    }
+
+    .poster-card-teal {
+      background-color: #EEF3F5;
+      color: var(--ink);
+      border: 2.5px solid var(--teal);
+      box-shadow: 6px 6px 0px #153442;
+    }
+
+    .poster-card-gold {
+      background: linear-gradient(180deg, #FBF6EC 0%, #F2E6D0 100%);
+      color: var(--ink);
+      border: 2.5px solid var(--gold);
+      box-shadow: 6px 6px 0px var(--teal);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tg-next-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(35, 83, 104, 0.08);
+      border: 1.5px solid rgba(35, 83, 104, 0.35);
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #1E3240;
+    }
+
+    .tg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--teal);
+      flex-shrink: 0;
+      background-color: var(--teal);
+    }
+
+    .tg-avatar-fallback {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--teal);
+      background-color: var(--teal);
+      color: #F2E6D0;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-terracotta {
+      background-color: var(--terracotta);
+      color: var(--cream);
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--cream);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-terracotta:hover:not(:disabled) {
+      background-color: var(--terracotta-dark);
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px var(--cream);
+    }
+
+    .btn-terracotta:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--cream);
+    }
+
+    .btn-terracotta:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: #FFFFFF;
+      border: 2px solid #102B38;
+      box-shadow: 4px 4px 0px #102B38;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background-color: #1B4253;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #102B38;
+    }
+
+    .btn-teal:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #102B38;
+    }
+
+    .btn-outline-dark {
+      background-color: transparent;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      transition: background-color 0.14s ease;
+    }
+
+    .btn-outline-dark:hover:not(:disabled) {
+      background-color: rgba(13, 31, 45, 0.08);
+    }
+
+    .btn-outline-dark:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .option-btn {
+      background-color: #FFFFFF;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      background-color: #FBF4E7;
+      border-color: var(--teal);
+    }
+
+    .option-btn.selected {
+      background-color: #FDF1EA;
+      border-color: var(--terracotta);
+      box-shadow: 4px 4px 0px var(--terracotta);
+      font-weight: 600;
+    }
+
+    .option-check {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--ink);
+      background-color: var(--cream);
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected .option-check {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFFFF;
+    }
+
+    .blind-spot {
+      background-color: #FFF8F2;
+      color: var(--ink);
+      border: 2.5px solid var(--terracotta);
+      box-shadow: 6px 6px 0px var(--terracotta);
+    }
+
+    .modal-backdrop {
+      background: rgba(8, 21, 31, 0.82);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .modal-box {
+      background: linear-gradient(180deg, #FBF6EC 0%, #F2E6D0 100%);
+      color: var(--ink);
+      border: 2.5px solid var(--gold);
+      box-shadow: 7px 7px 0px var(--teal);
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--teal-light), var(--terracotta));
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-5 sm:py-10">
+
+    <!-- Верхняя полоса со слоганом и годом -->
+    <header class="flex items-center justify-between gap-3 border-b-2 pb-3 mb-6" style="border-color: rgba(242, 230, 208, 0.25);">
+      <div class="font-poster text-xs sm:text-sm font-bold tracking-wider" style="color: var(--cream);">
+        ЧЕЛОВЕКУ ПУТЬ ВЕЗДЕ ОТКРЫТ! НАЙДИ СВОЮ ОРБИТУ
+      </div>
+      <div class="font-mono-tech text-xs font-bold px-2.5 py-1 shrink-0" style="background-color: var(--terracotta); color: var(--cream); border: 1.5px solid var(--cream);">
+        2027
+      </div>
+    </header>
+
+    <!-- ================= ЭКРАН 1: СТАРТ ================= -->
+    <section id="screen-start" class="screen active">
+      <div class="text-center mb-5">
+        <h1 class="font-russo text-3xl sm:text-5xl leading-[1.06] tracking-wide mb-3" style="color: var(--cream); text-shadow: 3px 3px 0px var(--terracotta); transform: skewX(-4deg);">
+          МАМА, Я ХОЧУ БЫТЬ КОСМОНАВТОМ!
+        </h1>
+        <div class="inline-block px-4 py-1.5 font-poster text-xs sm:text-base font-bold tracking-wider" style="background-color: var(--cream); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0px var(--terracotta); transform: skewX(-4deg);">
+          Экспресс-диагностика карьеры • Какая профессия подойдёт тебе?
+        </div>
+      </div>
+
+      <!-- Квадратная рамка под портрет Юрия Гагарина (gagarin.jpg) -->
+      <div class="relative w-full max-w-sm mx-auto aspect-square mb-6 overflow-hidden" style="background-color: #0D1F2D; border: 3px solid #C59A4B; box-shadow: 7px 7px 0px #D6491E;">
+        <img
+          src="gagarin.jpg"
+          alt="Юрий Гагарин - найди свою орбиту"
+          class="w-full h-full object-cover object-top block"
+          onerror="this.style.display='none'; document.getElementById('gagarin-fallback').style.display='flex';"
+        />
+        <div id="gagarin-fallback" class="hidden w-full h-full flex-col items-center justify-center relative" style="background: linear-gradient(135deg, #091824 0%, #122D40 60%, #1F475B 100%);">
+          <svg viewBox="0 0 360 360" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-label="Портрет космонавта в шлеме">
+            <rect width="360" height="360" fill="#0B1C29" />
+            <circle cx="180" cy="180" r="128" fill="#D6491E" opacity="0.9" />
+            <circle cx="180" cy="180" r="106" fill="#0B1C29" />
+            <circle cx="180" cy="180" r="92" fill="#235368" opacity="0.55" />
+            <ellipse cx="180" cy="180" rx="158" ry="48" fill="none" stroke="#F2E6D0" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.45" transform="rotate(-18 180 180)" />
+            <ellipse cx="180" cy="180" rx="140" ry="38" fill="none" stroke="#C59A4B" stroke-width="1.6" opacity="0.7" transform="rotate(20 180 180)" />
+            <g fill="#F2E6D0">
+              <circle cx="54" cy="64" r="2.2" />
+              <circle cx="298" cy="72" r="2" />
+              <circle cx="310" cy="240" r="2" />
+              <circle cx="52" cy="272" r="1.8" />
+              <path d="M276 44 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#C59A4B" />
+            </g>
+            <g transform="translate(82, 74)">
+              <path d="M12 224 C20 180, 50 158, 98 158 C146 158, 176 180, 184 224 Z" fill="#F2E6D0" stroke="#0D1F2D" stroke-width="3" />
+              <ellipse cx="98" cy="154" rx="60" ry="15" fill="#2F647A" stroke="#0D1F2D" stroke-width="3" />
+              <path d="M32 108 C28 46, 68 16, 116 22 C156 27, 178 66, 170 120 C164 148, 138 160, 98 160 C58 160, 36 140, 32 108 Z" fill="#F2E6D0" stroke="#0D1F2D" stroke-width="3.5" />
+              <path d="M52 52 C72 32, 108 26, 140 36 L132 54 C106 46, 78 50, 62 66 Z" fill="#D6491E" />
+              <text x="97" y="50" font-family="Russo One, sans-serif" font-size="14" fill="#F2E6D0" text-anchor="middle" letter-spacing="2" transform="rotate(-8 97 50)">СССР</text>
+              <path d="M90 66 C126 60, 160 80, 158 114 C156 138, 130 146, 98 144 C76 142, 70 120, 72 98 C74 78, 80 68, 90 66 Z" fill="#0D1F2D" stroke="#2F647A" stroke-width="3" />
+              <path d="M106 74 C122 72, 134 82, 138 96 L145 106 L137 111 C137 120, 133 130, 122 134 C110 137, 98 135, 92 126 C87 114, 90 84, 106 74 Z" fill="#E8C69F" />
+              <circle cx="126" cy="99" r="2.2" fill="#0D1F2D" />
+              <circle cx="56" cy="108" r="13" fill="#2F647A" stroke="#0D1F2D" stroke-width="3" />
+              <circle cx="56" cy="108" r="4.5" fill="#F2E6D0" />
+            </g>
+          </svg>
+        </div>
+        <div class="font-mono-tech text-xs font-bold px-2.5 py-1 absolute bottom-3 right-3" style="background-color: #C59A4B; color: #0D1F2D; border: 2px solid #0D1F2D; letter-spacing: 0.06em;">
+          2027 • ОРБИТА
+        </div>
+      </div>
+
+      <!-- Единая кремовая карточка с описанием и результатами -->
+      <div class="poster-card p-5 sm:p-6 mb-6">
+        <p class="text-[15px] leading-relaxed font-semibold mb-4" style="color: var(--ink);">
+          В детстве мы все точно знали, что созданы для чего-то большого, высокого, светлого. Сейчас - самое время узнать, для чего. Ответь на 10 вопросов диагностики и вернись на свою истинную орбиту.
+        </p>
+
+        <div class="border-t-2 pt-4" style="border-color: rgba(13, 31, 45, 0.14);">
+          <h2 class="font-poster text-base sm:text-lg font-bold tracking-wide mb-3" style="color: var(--teal);">
+            После прохождения диагностики ты:
+          </h2>
+          <ul class="space-y-2.5 text-[15px] leading-snug font-medium" style="color: var(--ink);">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 mt-1 shrink-0" viewBox="0 0 24 24" fill="#C59A4B" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2L12 2z" />
+              </svg>
+              <span><strong>Узнаешь</strong>, какие современные востребованные профессии лучше всего позволят тебе реализовать свои навыки и таланты</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 mt-1 shrink-0" viewBox="0 0 24 24" fill="#C59A4B" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2L12 2z" />
+              </svg>
+              <span><strong>Поймёшь</strong>, как перейти в новую сферу, не обесценивая свой прошлый опыт, а применяя его</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 mt-1 shrink-0" viewBox="0 0 24 24" fill="#C59A4B" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2l2.6 6.8L22 12l-7.4 3.2L12 22l-2.6-6.8L2 12l7.4-3.2L12 2z" />
+              </svg>
+              <span><strong>Получишь</strong> стратегию первых шагов, которые нужно сделать для перехода в новую сферу.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <button type="button" onclick="startQuiz()" class="btn-terracotta w-full py-4 px-6 font-poster text-xl font-bold tracking-wider cursor-pointer">
+        НАЧАТЬ ДИАГНОСТИКУ →
+      </button>
+    </section>
+
+    <!-- ================= ЭКРАН 2: КВИЗ (10 ВОПРОСОВ) ================= -->
+    <section id="screen-quiz" class="screen">
+      <div class="mb-4">
+        <div class="flex items-center justify-between font-mono-tech text-xs font-bold uppercase mb-2" style="color: var(--cream);">
+          <span id="progress-label">ТРАЕКТОРИЯ 1 / 10</span>
+          <span id="progress-percent">10%</span>
+        </div>
+        <div class="w-full h-3 overflow-hidden" style="background-color: rgba(242, 230, 208, 0.16); border: 2px solid var(--cream);">
+          <div id="progress-fill" class="progress-fill h-full" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <div class="poster-card p-5 sm:p-7">
+        <div class="flex items-start gap-4 mb-4">
+          <div id="question-icon" class="shrink-0 w-[68px] h-[68px] flex items-center justify-center rounded-sm" style="background-color: #0D1F2D; border: 2px solid #0D1F2D; box-shadow: 3px 3px 0px #C59A4B;"></div>
+          <div class="min-w-0 flex-1">
+            <h2 id="question-title" class="font-poster text-xl sm:text-2xl font-bold leading-snug mb-1.5" style="color: var(--ink);"></h2>
+            <p id="question-sub" class="text-sm hidden" style="color: #364B5A;"></p>
+          </div>
+        </div>
+        <div id="options-container" class="space-y-2.5 mb-6"></div>
+
+        <div class="grid grid-cols-12 gap-3">
+          <button id="btn-prev" type="button" onclick="prevQuestion()" class="btn-outline-dark col-span-5 sm:col-span-4 py-3 font-poster text-sm sm:text-base font-bold tracking-wider cursor-pointer">
+            ← НАЗАД
+          </button>
+          <button id="btn-next" type="button" onclick="nextQuestion()" disabled class="btn-terracotta col-span-7 sm:col-span-8 py-3 font-poster text-sm sm:text-base font-bold tracking-wider cursor-pointer">
+            ДАЛЕЕ →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ЭКРАН 3: РЕЗУЛЬТАТ ================= -->
+    <section id="screen-result" class="screen">
+      <div class="space-y-5">
+        <!-- 1. Профиль и Сигнал из центра -->
+        <div class="poster-card p-5 sm:p-7">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="inline-block font-mono-tech text-[11px] font-bold uppercase px-2.5 py-1 mb-2" style="background-color: var(--teal); color: #FFFFFF;">
+                БОРТОВОЙ ОТЧЁТ • ПРОФИЛЬ
+              </span>
+              <h2 id="result-title" class="font-russo text-2xl sm:text-3xl leading-tight" style="color: var(--ink);"></h2>
+            </div>
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#0D1F2D" stroke="#C59A4B" stroke-width="2.5" />
+              <path d="M32 10 C40 22, 41 34, 40 44 L24 44 C23 34, 24 22, 32 10 Z" fill="#F2E6D0" />
+              <path d="M32 10 C36 16, 38 20, 39 24 L25 24 C26 20, 28 16, 32 10 Z" fill="#D6491E" />
+              <circle cx="32" cy="31" r="3.5" fill="#235368" />
+              <polygon points="24,36 16,47 24,44" fill="#D6491E" />
+              <polygon points="40,36 48,47 40,44" fill="#D6491E" />
+              <polygon points="28,44 36,44 32,56" fill="#C59A4B" />
+            </svg>
+          </div>
+
+          <div class="p-4 mt-3" style="background-color: #FFFFFF; border: 2px solid var(--ink);">
+            <p class="font-poster text-xs font-bold tracking-wider mb-1" style="color: var(--terracotta);">СИГНАЛ ИЗ ЦЕНТРА</p>
+            <p id="result-xray" class="text-[15px] leading-relaxed font-medium" style="color: #1E2E3B;"></p>
+          </div>
+        </div>
+
+        <!-- 2. Рекомендации на 2027 год -->
+        <div class="poster-card p-5 sm:p-7">
+          <div class="flex items-center gap-2.5 mb-4">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" stroke="#235368" stroke-width="2" />
+              <ellipse cx="16" cy="16" rx="12" ry="4.5" stroke="#D6491E" stroke-width="1.8" transform="rotate(-25 16 16)" />
+              <circle cx="16" cy="16" r="4" fill="#0D1F2D" />
+            </svg>
+            <h3 class="font-poster text-xl font-bold leading-tight" style="color: var(--ink);">
+              Твои индивидуальные рекомендации на 2027 год
+            </h3>
+          </div>
+          <div id="professions-list" class="space-y-3"></div>
+        </div>
+
+        <!-- 3. Прошлый опыт -->
+        <div class="poster-card-teal p-5 sm:p-7">
+          <div class="flex items-center gap-2.5 mb-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#235368" stroke-width="2.2" class="shrink-0" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 3" />
+            </svg>
+            <h3 class="font-poster text-xl font-bold" style="color: var(--ink);">
+              Как продать твой прошлый опыт в новой нише
+            </h3>
+          </div>
+          <p id="result-experience" class="text-[15px] leading-relaxed font-medium" style="color: #1D2E3B;"></p>
+        </div>
+
+        <!-- 4. Продающий блок «Твоё слепое пятно» -->
+        <div class="blind-spot p-5 sm:p-7">
+          <div class="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-bold uppercase px-2.5 py-1 mb-3" style="background-color: var(--terracotta); color: #FFFFFF;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            ТВОЁ СЛЕПОЕ ПЯТНО
+          </div>
+          <h3 class="font-poster text-xl sm:text-2xl font-bold leading-tight mb-2.5" style="color: var(--ink);">
+            Почему ты застреваешь в одном шаге от своей орбиты?
+          </h3>
+          <p id="result-blindspot" class="text-[15px] leading-relaxed font-medium" style="color: var(--ink);"></p>
+        </div>
+
+        <!-- 5. Пошаговый план на 14 дней -->
+        <div class="poster-card p-5 sm:p-7">
+          <div class="flex items-center gap-2.5 mb-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0D1F2D" stroke-width="2.2" class="shrink-0" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+            <h3 class="font-poster text-xl font-bold" style="color: var(--ink);">
+              Пошаговый план на 14 дней
+            </h3>
+          </div>
+          <div id="plan-steps" class="space-y-2.5 mb-4"></div>
+          <button type="button" onclick="copyStrategy()" class="btn-outline-dark w-full py-3 font-poster text-sm sm:text-base font-bold tracking-wider cursor-pointer">
+            Скопировать стратегию в заметки
+          </button>
+        </div>
+
+        <!-- 6. Монетизация (ровно 2 тарифа) -->
+        <div class="pt-3">
+          <h3 class="font-poster text-2xl font-bold text-center mb-2" style="color: var(--cream);">
+            Как перейти от планирования к реальным шагам?
+          </h3>
+          <p class="text-sm text-center leading-relaxed max-w-2xl mx-auto mb-5" style="color: rgba(242, 230, 208, 0.88);">
+            Ты можешь пройти короткую разведку боем и за 5 дней попробовать на практике самые востребованные онлайн профессии. Или решить вопрос системно - разобрать твою ситуацию лично со мной (глубинная диагностика личности, талантов, мотивации и профессиональных навыков + 1,5 часовая профориентационная сессия).
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Карточка 1: Тест-драйв -->
+            <div class="poster-card-teal p-5 flex flex-col justify-between">
+              <div>
+                <span class="inline-block font-mono-tech text-[11px] font-bold uppercase px-2.5 py-1 mb-2.5" style="background-color: var(--teal); color: #FFFFFF;">
+                  ПРАКТИКА
+                </span>
+                <h4 class="font-poster text-xl font-bold leading-tight mb-2" style="color: var(--ink);">
+                  5-дневный Тест-драйв удалённых профессий
+                </h4>
+                <p class="text-sm leading-relaxed mb-4" style="color: #2B3D4B;">
+                  Короткий практический формат, чтобы не гадать по описаниям, а за 5 дней руками попробовать реальные задачи и почувствовать, какая из новых ролей действительно твоя.
+                </p>
+              </div>
+              <div>
+                <div class="tg-next-step">
+                  <img src="avatar.jpg" alt="@nanaboika" class="tg-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="tg-avatar-fallback">NB</div>
+                  <div>После нажатия ты перейдёшь в мой Telegram <strong>@nanaboika</strong> для подтверждения места.</div>
+                </div>
+                <button type="button" onclick="openModal('testDrive')" class="btn-teal w-full py-3.5 px-4 font-poster text-base font-bold tracking-wider cursor-pointer">
+                  Попробовать за <span class="line-through opacity-75 font-normal">3 900 ₽</span> 2 000 ₽ →
+                </button>
+              </div>
+            </div>
+
+            <!-- Карточка 2: Глубинная диагностика -->
+            <div class="poster-card-gold p-5 flex flex-col justify-between">
+              <div>
+                <span class="inline-block font-mono-tech text-[11px] font-bold uppercase px-2.5 py-1 mb-2.5" style="background-color: var(--gold); color: var(--ink);">
+                  ПРОФОРИЕНТАЦИЯ
+                </span>
+                <h4 class="font-poster text-xl font-bold leading-tight mb-2" style="color: var(--ink);">
+                  Глубинная диагностика + 90 минут личного разбора
+                </h4>
+                <p class="text-sm leading-relaxed mb-4" style="color: #2B3D4B;">
+                  Поиск себя через профессиональное самоопределение с учётом особенностей личности, талантов, мотивации, предпочтений и реального быта. Разберём твоё слепое пятно и соберём личную стратегию.
+                </p>
+              </div>
+              <div>
+                <div class="tg-next-step">
+                  <img src="avatar.jpg" alt="@nanaboika" class="tg-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="tg-avatar-fallback">NB</div>
+                  <div>После нажатия ты перейдёшь в мой Telegram <strong>@nanaboika</strong> для подтверждения места.</div>
+                </div>
+                <button type="button" onclick="openModal('consultation')" class="btn-teal w-full py-3 px-4 font-poster text-sm sm:text-[15px] font-bold leading-snug tracking-wider cursor-pointer">
+                  ВЫЙТИ НА ОРБИТУ<br />
+                  <span style="font-size:14px; font-weight:500;"><span class="line-through opacity-75 font-normal">15 000 ₽</span> 10 000 ₽ →</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="restartQuiz()" class="w-full py-3 font-poster text-sm sm:text-base font-bold tracking-wider cursor-pointer transition-colors" style="background-color: transparent; color: var(--cream); border: 2px solid rgba(242, 230, 208, 0.4);">
+          ↺ Пройти диагностику ещё раз
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= МОДАЛЬНОЕ ОКНО ЗАЯВКИ ================= -->
+  <div id="modal" class="modal-backdrop fixed inset-0 hidden items-center justify-center p-4 z-50" onclick="if (event.target === this) closeModal()">
+    <div class="modal-box w-full max-w-md p-6 relative">
+      <button type="button" onclick="closeModal()" aria-label="Закрыть" class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center font-bold text-lg cursor-pointer" style="background-color: #FFFFFF; color: var(--teal); border: 2px solid var(--teal);">
+        ×
+      </button>
+      <span id="modal-badge" class="inline-block font-mono-tech text-[11px] font-bold uppercase px-2.5 py-1 mb-2.5" style="background-color: var(--gold); color: var(--ink);">
+        ЗАЯВКА
+      </span>
+      <h3 id="modal-title" class="font-poster text-2xl font-bold leading-tight mb-2" style="color: var(--ink);"></h3>
+      <p id="modal-desc" class="text-sm leading-relaxed mb-4" style="color: #2B3D4B;"></p>
+
+      <label for="user-name" class="block text-xs font-bold mb-1.5" style="color: var(--ink);">
+        Твоё имя (необязательно)
+      </label>
+      <input type="text" id="user-name" placeholder="Например, Анна" class="w-full px-3.5 py-3 text-[15px] mb-3.5 outline-none" style="background-color: #FFFFFF; color: var(--ink); border: 2px solid var(--teal);" />
+
+      <div id="modal-info" class="text-xs leading-relaxed p-3 mb-4" style="color: #2B3D4B; background-color: rgba(197, 154, 75, 0.14); border: 1.5px solid var(--gold);"></div>
+
+      <button type="button" onclick="sendApplication()" class="btn-teal w-full py-3.5 font-poster text-lg font-bold tracking-wider cursor-pointer">
+        ЗАНЯТЬ МЕСТО
+      </button>
+    </div>
+  </div>
+
+  <!-- Уведомление (toast) -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 px-5 py-2.5 font-poster text-sm tracking-wider z-50 text-center max-w-[92vw]" style="background-color: var(--teal); color: #FFFFFF; border: 2px solid var(--cream);">
+    Стратегия скопирована!
+  </div>
+
+  <script>
+    const QUESTION_ICONS = [
+      // 1) Пятница вечером: затухающий космический модуль/батарейка
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <circle cx="34" cy="34" r="24" fill="none" stroke="#235368" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <rect x="16" y="24" width="32" height="20" rx="2" fill="#F2E6D0" stroke="#C59A4B" stroke-width="2"/>
+        <rect x="48" y="30" width="4" height="8" rx="1" fill="#C59A4B"/>
+        <rect x="20" y="28" width="6" height="12" fill="#D6491E"/>
+        <rect x="29" y="28" width="6" height="12" fill="#235368" opacity="0.35"/>
+        <rect x="38" y="28" width="6" height="12" fill="#235368" opacity="0.2"/>
+        <circle cx="15" cy="14" r="1.5" fill="#F2E6D0"/>
+        <circle cx="54" cy="16" r="2" fill="#C59A4B"/>
+      </svg>`,
+      // 2) Что выматывает: перегруженная антенна связи
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <path d="M22 56 L34 36 L46 56" fill="none" stroke="#F2E6D0" stroke-width="2.5"/>
+        <line x1="27" y1="48" x2="41" y2="48" stroke="#C59A4B" stroke-width="2"/>
+        <path d="M18 22 Q34 40 50 22" fill="#235368" stroke="#F2E6D0" stroke-width="2"/>
+        <line x1="34" y1="30" x2="34" y2="14" stroke="#C59A4B" stroke-width="2"/>
+        <circle cx="34" cy="14" r="3.5" fill="#D6491E"/>
+        <path d="M24 12 Q34 4 44 12" fill="none" stroke="#D6491E" stroke-width="2"/>
+        <path d="M16 14 Q34 0 52 14" fill="none" stroke="#C59A4B" stroke-width="1.5" stroke-dasharray="3 2"/>
+      </svg>`,
+      // 3) Мечта без ограничений: ракета на старте
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <circle cx="34" cy="34" r="24" fill="#235368" opacity="0.4"/>
+        <line x1="14" y1="54" x2="54" y2="54" stroke="#C59A4B" stroke-width="2.5"/>
+        <polygon points="30,44 38,44 34,54" fill="#D6491E"/>
+        <path d="M34 10 C42 22, 42 34, 41 44 L27 44 C26 34, 26 22, 34 10 Z" fill="#F2E6D0" stroke="#0D1F2D" stroke-width="1.5"/>
+        <path d="M34 10 C38 16, 40 20, 40 24 L28 24 C28 20, 30 16, 34 10 Z" fill="#D6491E"/>
+        <circle cx="34" cy="32" r="4" fill="#235368" stroke="#C59A4B" stroke-width="1.5"/>
+        <polygon points="27,36 19,46 27,44" fill="#D6491E"/>
+        <polygon points="41,36 49,46 41,44" fill="#D6491E"/>
+      </svg>`,
+      // 4) Задачи в удовольствие: созвездие с линиями
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <polyline points="14,48 26,34 38,42 52,20 34,14 26,34" fill="none" stroke="#C59A4B" stroke-width="1.8" stroke-dasharray="2 2"/>
+        <circle cx="14" cy="48" r="3.5" fill="#F2E6D0"/>
+        <circle cx="26" cy="34" r="4.5" fill="#D6491E" stroke="#F2E6D0" stroke-width="1.5"/>
+        <circle cx="38" cy="42" r="3" fill="#235368" stroke="#F2E6D0" stroke-width="1.5"/>
+        <circle cx="52" cy="20" r="4.5" fill="#C59A4B" stroke="#F2E6D0" stroke-width="1.5"/>
+        <circle cx="34" cy="14" r="3" fill="#F2E6D0"/>
+      </svg>`,
+      // 5) Нейросети: спутник с солнечными батареями
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <g transform="rotate(-22 34 34)">
+          <rect x="8" y="27" width="16" height="14" fill="#235368" stroke="#C59A4B" stroke-width="1.5"/>
+          <line x1="16" y1="27" x2="16" y2="41" stroke="#F2E6D0" stroke-width="1"/>
+          <rect x="44" y="27" width="16" height="14" fill="#235368" stroke="#C59A4B" stroke-width="1.5"/>
+          <line x1="52" y1="27" x2="52" y2="41" stroke="#F2E6D0" stroke-width="1"/>
+          <rect x="26" y="24" width="16" height="20" rx="2" fill="#F2E6D0" stroke="#0D1F2D" stroke-width="1.5"/>
+          <circle cx="34" cy="34" r="4" fill="#D6491E"/>
+          <line x1="34" y1="44" x2="34" y2="54" stroke="#C59A4B" stroke-width="2"/>
+          <circle cx="34" cy="54" r="2.5" fill="#F2E6D0"/>
+        </g>
+      </svg>`,
+      // 6) Сопротивление: астероид/щит на траектории
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <path d="M10 52 Q26 38 40 34" fill="none" stroke="#C59A4B" stroke-width="2" stroke-dasharray="4 3"/>
+        <polygon points="34,14 52,20 50,40 34,54 18,40 16,20" fill="#235368" stroke="#F2E6D0" stroke-width="2"/>
+        <circle cx="34" cy="34" r="9" fill="#D6491E" stroke="#F2E6D0" stroke-width="1.8"/>
+        <circle cx="31" cy="31" r="2.2" fill="#0D1F2D" opacity="0.5"/>
+        <circle cx="38" cy="37" r="1.8" fill="#0D1F2D" opacity="0.5"/>
+      </svg>`,
+      // 7) Часы в день: космические часы и фазы луны
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <circle cx="34" cy="34" r="22" fill="#235368" opacity="0.35" stroke="#C59A4B" stroke-width="2"/>
+        <circle cx="34" cy="34" r="14" fill="#F2E6D0" stroke="#0D1F2D" stroke-width="1.5"/>
+        <line x1="34" y1="34" x2="34" y2="24" stroke="#0D1F2D" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="34" y1="34" x2="42" y2="38" stroke="#D6491E" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="34" cy="12" r="3" fill="#F2E6D0"/>
+        <path d="M56 34 A4 4 0 0 1 56 42 A3 3 0 0 0 56 34" fill="#C59A4B"/>
+      </svg>`,
+      // 8) Доход: высотомер/шкала орбиты
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <rect x="20" y="12" width="12" height="44" rx="2" fill="#235368" stroke="#F2E6D0" stroke-width="1.8"/>
+        <rect x="22" y="26" width="8" height="28" fill="#D6491E"/>
+        <line x1="36" y1="18" x2="48" y2="18" stroke="#C59A4B" stroke-width="2"/>
+        <line x1="36" y1="28" x2="44" y2="28" stroke="#F2E6D0" stroke-width="1.8"/>
+        <line x1="36" y1="38" x2="48" y2="38" stroke="#C59A4B" stroke-width="2"/>
+        <line x1="36" y1="48" x2="44" y2="48" stroke="#F2E6D0" stroke-width="1.8"/>
+        <polygon points="14,26 19,23 19,29" fill="#C59A4B"/>
+      </svg>`,
+      // 9) Попытка перемен: петля орбиты с точкой рывка
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <ellipse cx="28" cy="36" rx="16" ry="11" fill="none" stroke="#235368" stroke-width="2.5" stroke-dasharray="4 2"/>
+        <path d="M40 28 C46 20, 50 18, 56 14" fill="none" stroke="#C59A4B" stroke-width="2.5"/>
+        <polygon points="58,12 50,14 54,20" fill="#C59A4B"/>
+        <circle cx="40" cy="28" r="5" fill="#D6491E" stroke="#F2E6D0" stroke-width="1.8"/>
+        <circle cx="28" cy="36" r="6" fill="#F2E6D0" opacity="0.25"/>
+      </svg>`,
+      // 10) Через год: телескоп, направленный на 2027
+      `<svg viewBox="0 0 68 68" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="68" height="68" fill="#0D1F2D"/>
+        <line x1="28" y1="40" x2="20" y2="56" stroke="#C59A4B" stroke-width="2.5"/>
+        <line x1="34" y1="40" x2="42" y2="56" stroke="#C59A4B" stroke-width="2.5"/>
+        <g transform="rotate(-32 32 34)">
+          <rect x="14" y="29" width="32" height="10" rx="2" fill="#F2E6D0" stroke="#0D1F2D" stroke-width="1.5"/>
+          <rect x="40" y="27" width="8" height="14" fill="#D6491E"/>
+          <rect x="14" y="29" width="8" height="10" fill="#235368"/>
+        </g>
+        <path d="M54 10 l2 4 4 2 -4 2 -2 4 -2 -4 -4 -2 4 -2z" fill="#C59A4B"/>
+        <circle cx="48" cy="22" r="2" fill="#F2E6D0"/>
+      </svg>`
+    ];
+
+    const QUESTIONS = [
+      {
+        title: 'Как ты чувствуешь себя в пятницу вечером после окончания рабочей недели?',
+        sub: 'Выбери состояние, которое точнее всего описывает твои ощущения в последние месяцы:',
+        options: [
+          { text: 'Пустой(ая) внутри, как выжатый лимон, даже на близких нет сил', filterKey: 'friday', filterVal: 'exhausted' },
+          { text: 'Злость и раздражение: делаю много, а денег и смысла больше не становится', filterKey: 'friday', filterVal: 'anger' },
+          { text: 'Ощущение дня сурка и скуки: мозг устал от однотипных задач', filterKey: 'friday', filterVal: 'boredom' },
+          { text: 'Тревога: вроде всё время занят(а), но главного в жизни так и не сделал(а)', filterKey: 'friday', filterVal: 'anxiety' }
+        ]
+      },
+      {
+        title: 'Что в работе выматывает быстрее всего?',
+        sub: '',
+        options: [
+          { text: 'Бесконечные созвоны, чаты и необходимость постоянно улыбаться людям', scores: { system: 2 } },
+          { text: 'Одиночество и рутина, когда целый день смотришь только в цифры и документы', scores: { people: 2 } },
+          { text: 'Жёсткие рамки и запрет делать по-своему, отсутствие творчества', scores: { creative: 2 } },
+          { text: 'Узкий функционал и стеклянный потолок: делаешь одно и то же, а доход не растёт', scores: { business: 2 } }
+        ]
+      },
+      {
+        title: 'Если бы деньги не были проблемой ближайшие 6 месяцев, чем бы ты занялся(лась) в первую очередь?',
+        sub: '',
+        options: [
+          { text: 'Разобрался(лась) в сложной системе, автоматизации или аналитике', scores: { system: 2 } },
+          { text: 'Помогал(а) людям находить ответы, обучал(а) или строил(а) сильное сообщество', scores: { people: 2 } },
+          { text: 'Создавал(а) свой визуальный или текстовый проект, экспериментировал(а) с нейросетями', scores: { creative: 2 } },
+          { text: 'Запустил(а) бизнес-проект или собрал(а) команду под интересную идею', scores: { business: 2 } }
+        ]
+      },
+      {
+        title: 'Какая задача в обычной жизни приносит тебе большее удовольствие?',
+        sub: 'Вспомни ситуации, где ты действуешь легко и без внутреннего сопротивления:',
+        options: [
+          { text: 'Навести порядок в хаосе: разложить всё по табличкам, спискам и алгоритмам', scores: { system: 2 } },
+          { text: 'Поговорить с человеком, успокоить, договориться или довести кого-то до результата', scores: { people: 2 } },
+          { text: 'Придумать идею, красиво оформить, написать текст или поиграть с нейросетями', scores: { creative: 2 } },
+          { text: 'Увидеть, как заработать деньги, разрулить горящую проблему и собрать всё в единый проект', scores: { business: 2 } }
+        ]
+      },
+      {
+        title: 'Как у тебя сейчас отношения с нейросетями и цифровыми сервисами?',
+        sub: '',
+        options: [
+          { text: 'Обожаю автоматизировать рутину, легко разбираюсь в программах и таблицах', scores: { system: 1, creative: 1 } },
+          { text: 'Использую по необходимости, но мне важнее живое общение и работа с людьми', scores: { people: 1 } },
+          { text: 'Генерирую картинки, тексты, видео, мне в кайф создавать визуал и смыслы', scores: { creative: 2 } },
+          { text: 'Мне не важно, какая кнопка, главное, чтобы задача решалась и приносила деньги', scores: { business: 1 } }
+        ]
+      },
+      {
+        title: 'Что обычно вызывает у тебя скрытое сопротивление при старте новой задачи?',
+        sub: '',
+        options: [
+          { text: 'Когда нет чёткого ТЗ, цифр и понятных критериев оценки', scores: { system: 2 } },
+          { text: 'Когда нужно работать в полной тишине и не с кем обменяться энергией', scores: { people: 2 } },
+          { text: 'Когда требуют строго по шаблону и нельзя внести свой стиль', scores: { creative: 2 } },
+          { text: 'Когда нужно месяцами полировать одну деталь вместо быстрого результата', scores: { business: 2 } }
+        ]
+      },
+      {
+        title: 'Сколько часов в день ты реально готов(а) уделять работе в 2027 году?',
+        sub: '',
+        options: [
+          { text: '3-4 часа в день из дома, важен свободный график и время на семью/себя', filterKey: 'graph', filterVal: '3-4 часа из дома, свободный график' },
+          { text: 'Стандартные 6-8 часов, но строго без ночных чатов и работы в выходные', filterKey: 'graph', filterVal: '6-8 часов, без переработок' },
+          { text: 'Готов(а) вкладываться на максимум, если вижу прямую связь между усилиями и деньгами', filterKey: 'graph', filterVal: 'полная вовлечённость за высокий доход' }
+        ]
+      },
+      {
+        title: 'На какой стартовый доход в новой профессии ты рассчитываешь в первые 3-4 месяца?',
+        sub: '',
+        options: [
+          { text: '60 000 - 90 000 ₽, спокойно войти без стресса и увольнения в никуда', filterKey: 'income', filterVal: '60-90 тыс. ₽' },
+          { text: '100 000 - 150 000 ₽, сохранить привычный уровень жизни, сменив формат', filterKey: 'income', filterVal: '100-150 тыс. ₽' },
+          { text: 'От 150 000 ₽ и выше, готов(а) монетизировать свой взрослый опыт', filterKey: 'income', filterVal: 'от 150 тыс. ₽' }
+        ]
+      },
+      {
+        title: 'Что чаще всего происходит, когда ты всё-таки решаешь что-то поменять в карьере?',
+        sub: '',
+        options: [
+          { text: 'Загораюсь на 3 дня, потом накатывает апатия и я всё бросаю', filterKey: 'sabotage', filterVal: 'apathy' },
+          { text: 'Начинаю скупать курсы и статьи, чтобы «подготовиться идеально», и стою на месте', filterKey: 'sabotage', filterVal: 'perfection' },
+          { text: 'Включается страх «у меня не получится / я уже не в том возрасте», и я отступаю', filterKey: 'sabotage', filterVal: 'fear' },
+          { text: 'Понимаю, что текущая работа кормит, и боюсь остаться без стабильности', filterKey: 'sabotage', filterVal: 'stability' }
+        ]
+      },
+      {
+        title: 'Что изменится в твоей жизни через год, если оставить в карьере всё как есть?',
+        sub: '',
+        options: [
+          { text: 'Доход останется прежним, к нему прибавится усталость и выгорание', filterKey: 'cost', filterVal: 'burnout' },
+          { text: 'Снова буду загадывать на Новый год "найти свое призвание"', filterKey: 'cost', filterVal: 'loop' },
+          { text: 'Потеряю веру в себя и решу, что моё время уже прошло', filterKey: 'cost', filterVal: 'belief' },
+          { text: 'Семья, здоровье и личная жизнь окончательно уйдут на второй план', filterKey: 'cost', filterVal: 'life' }
+        ]
+      }
+    ];
+
+    const PROFILES = {
+      'system_creative': {
+        title: 'Штурман систем и AI-автоматизации',
+        profs: [
+          { name: 'AI-автоматизатор и No-Code архитектор', salary: '110 000 - 220 000 ₽', desc: 'Связываешь нейросети, таблицы и CRM-системы, чтобы бизнес экономил десятки часов ручной работы.' },
+          { name: 'Методолог и архитектор цифровых продуктов', salary: '90 000 - 170 000 ₽', desc: 'Упаковываешь сложные знания в понятные схемы, дашборды и интерактивные сценарии.' }
+        ],
+        exp: 'Твой прошлый опыт с документами, отчётами или управлением процессами делает тебя ценнее новичков: ты сразу видишь логику бизнеса, а не просто «нажимаешь кнопки».',
+        plan: ['Выбери 1 рутинную задачу из своего опыта и попробуй автоматизировать её с помощью нейросети.', 'Собери наглядный мини-кейс «было - стало» (сколько часов и денег это экономит).', 'Предложи такую оптимизацию 5 небольшим онлайн-проектам или экспертам.']
+      },
+      'system_business': {
+        title: 'Аналитик-стратег орбитальных систем',
+        profs: [
+          { name: 'Операционный аналитик / Финансовый навигатор', salary: '120 000 - 240 000 ₽', desc: 'Помогаешь предпринимателям видеть реальные цифры, точку безубыточности и утечки денег.' },
+          { name: 'Системный проджект-менеджер (Ops Manager)', salary: '100 000 - 190 000 ₽', desc: 'Выстраиваешь процессы в удалённой команде так, чтобы всё работало без ручного контроля.' }
+        ],
+        exp: 'Бизнес устал от «творческих» подрядчиков, которые срывают сроки. Твоя структурность и умение считать деньги позволяют сразу заходить на позицию правой руки собственника.',
+        plan: ['Опиши 3 процесса на прошлой работе, где ты наводил(а) порядок или экономил(а) бюджет.', 'Освой базовый шаблон управленческого дашборда (Google Таблицы / Notion).', 'Выйди на 5 основателей малого бизнеса с предложением сделать экспресс-аудит их процессов.']
+      },
+      'system_people': {
+        title: 'Инженер порядка и клиентских процессов',
+        profs: [
+          { name: 'Customer Success Manager (менеджер успеха клиентов)', salary: '85 000 - 160 000 ₽', desc: 'Сопровождаешь клиентов B2B-сервисов и онлайн-школ, опираясь на чёткие метрики и заботу.' },
+          { name: 'HR-аналитик / Специалист по адаптации команд', salary: '90 000 - 175 000 ₽', desc: 'Выстраиваешь понятные регламенты и маршруты роста внутри удалённых компаний.' }
+        ],
+        exp: 'Умение одновременно понимать людей и держать систему в голове это редкий навык. Он идеально подходит для ролей на стыке сервиса, HR и управления.',
+        plan: ['Сформулируй 2-3 кейса, где благодаря твоему порядку людям стало проще и спокойнее работать.', 'Изучи, как устроен онбординг клиентов в 2-3 растущих онлайн-сервисах.', 'Откликнись на вакансии формата «без холодных продаж» с акцентом на системную заботу.']
+      },
+      'people_creative': {
+        title: 'Проводник смыслов и сообществ',
+        profs: [
+          { name: 'Комьюнити-менеджер / Модератор экспертных клубов', salary: '80 000 - 150 000 ₽', desc: 'Создаёшь живую атмосферу в Telegram-каналах и клубах, удерживая внимание и вовлечённость.' },
+          { name: 'Куратор и наставник онлайн-программ', salary: '75 000 - 140 000 ₽', desc: 'Доводишь участников до результата через поддержку, обратную связь и вдохновляющий контент.' }
+        ],
+        exp: 'Твой живой опыт общения с людьми и эмпатия не заменяются нейросетью. В 2027 году бренды готовы щедро платить тем, кто умеет удерживать человеческое тепло в онлайне.',
+        plan: ['Выпиши 3 темы или ниши, в которых тебе искренне нравится общаться с людьми.', 'Оформи короткую самопрезентацию на 1 экран о том, как ты умеешь поддерживать и вовлекать.', 'Напиши 5 авторам Telegram-каналов или онлайн-школ с предложением усилить их комьюнити.']
+      },
+      'people_business': {
+        title: 'Дипломат и координатор команд',
+        profs: [
+          { name: 'Продюсер экспертов / Аккаунт-директор', salary: '120 000 - 250 000 ₽', desc: 'Соединяешь сильных людей, выстраиваешь договорённости и ведёшь проекты до кассы.' },
+          { name: 'Карьерный или бизнес-ассистент руководителя', salary: '90 000 - 180 000 ₽', desc: 'Снимаешь коммуникационную нагрузку с предпринимателя и организуешь ключевые задачи.' }
+        ],
+        exp: 'Ты умеешь договариваться и чувствовать людей. Для предпринимателя это экономия огромного количества нервов и прямой путь к росту дохода.',
+        plan: ['Составь список из 5 задач, которые ты можешь легко забрать на себя у занятого эксперта.', 'Собери 2 отзыва от бывших коллег или клиентов о твоей надёжности в коммуникации.', 'Размести своё предложение в профильных чатах предпринимателей и онлайн-проектов.']
+      },
+      'people_system': {
+        title: 'Архитектор человеческих связей',
+        profs: [
+          { name: 'Специалист по обучению и развитию персонала (L&D)', salary: '95 000 - 180 000 ₽', desc: 'Создаёшь программы адаптации и обучения для удалённых сотрудников.' },
+          { name: 'IT-рекрутер / Сорсер талантов', salary: '85 000 - 170 000 ₽', desc: 'Находишь сильных специалистов под задачи бизнеса с помощью структурированных интервью.' }
+        ],
+        exp: 'Ты легко считываешь мотивацию людей и умеешь приводить отбор к понятным критериям. Это позволяет быстро выйти на стабильный удалённый доход.',
+        plan: ['Выбери направление: обучение команд или подбор специалистов под конкретную нишу.', 'Разбери 3 реальные вакансии и выпиши, какие твои качества уже на 80% совпадают.', 'Проведи 2 тестовых интервью или составь мини-план адаптации новичка как кейс.']
+      },
+      'creative_business': {
+        title: 'AI-креатор и архитектор смыслов',
+        profs: [
+          { name: 'AI-контент-мейкер и креативный продюсер', salary: '95 000 - 200 000 ₽', desc: 'Создаёшь визуал, сценарии и вовлекающие концепции для брендов с помощью нейросетей.' },
+          { name: 'Контент-стратег для Telegram и соцсетей', salary: '90 000 - 180 000 ₽', desc: 'Выстраиваешь контент так, чтобы он приводил заявки, а не просто собирал лайки.' }
+        ],
+        exp: 'Ты умеешь связывать творческую идею с деньгами. Это отличает дорогого специалиста от обычного дизайнера или копирайтера.',
+        plan: ['Сделай 3 примера визуала или контента с помощью нейросетей под реальный бизнес.', 'Добавь к каждому примеру короткую подпись: какую задачу клиента это решает.', 'Отправь портфолио 5 проектам с предложением сделать тестовую подачу.']
+      },
+      'business_system': {
+        title: 'Командир орбитальных проектов',
+        profs: [
+          { name: 'Digital-проджект / Запуск-менеджер', salary: '110 000 - 230 000 ₽', desc: 'Управляешь сроками, подрядчиками и бюджетом в онлайн-проектах.' },
+          { name: 'Менеджер по развитию удалённых проектов', salary: '100 000 - 210 000 ₽', desc: 'Находишь точки роста, новые каналы продаж и масштабируешь работающие модели.' }
+        ],
+        exp: 'У тебя есть взрослая деловая хватка и умение доводить дело до результата. В онлайне за это платят в 2 раза выше среднего по рынку.',
+        plan: ['Упакуй 2-3 своих прошлых результата в формате «задача - действие - цифра».', 'Выбери 1 сегмент рынка, который сейчас активно растёт (онлайн-услуги, B2B, эксперты).', 'Проведи 5 коротких переписок-знакомств с владельцами проектов о точках роста.']
+      }
+    };
+
+    const FRIDAY_TEXT = {
+      exhausted: 'ты приходишь к вечеру пятницы полностью выжатым(ой), когда нет сил даже на близких',
+      anger: 'к вечеру пятницы накапливается раздражение от того, что сил уходит много, а денег и смысла больше не становится',
+      boredom: 'к вечеру пятницы остаётся ощущение дня сурка и скуки от однотипных задач',
+      anxiety: 'к вечеру пятницы накрывает тревога: занятость огромная, но главного в жизни так и не сделано'
+    };
+
+    const SABOTAGE_TEXT = {
+      apathy: '«загораюсь на 3 дня, а потом накрывает апатия»',
+      perfection: '«скупаю курсы и статьи, чтобы подготовиться идеально, но стою на месте»',
+      fear: '«включается страх возраста и сомнения, что ничего не выйдет»',
+      stability: '«страшно отпустить привычную работу и остаться без опоры»'
+    };
+
+    const COST_TEXT = {
+      burnout: 'настоящему выгоранию при прежнем доходе',
+      loop: 'тому, что следующий Новый год снова встретишь с тем же желанием в списке',
+      belief: 'потере веры в себя и ощущению, что время упущено',
+      life: 'тому, что семья, здоровье и личная жизнь окончательно уйдут на второй план'
+    };
+
+    let currentQ = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let currentProfile = null;
+    let currentFilters = {};
+    let selectedOffer = 'consultation';
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+      currentQ = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion();
+      showScreen('screen-quiz');
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      const pct = Math.round(((currentQ + 1) / QUESTIONS.length) * 100);
+      document.getElementById('progress-label').textContent = 'ТРАЕКТОРИЯ ' + (currentQ + 1) + ' / ' + QUESTIONS.length;
+      document.getElementById('progress-percent').textContent = pct + '%';
+      document.getElementById('progress-fill').style.width = pct + '%';
+
+      document.getElementById('question-title').textContent = q.title;
+      document.getElementById('question-icon').innerHTML = QUESTION_ICONS[currentQ] || '';
+      const subEl = document.getElementById('question-sub');
+      if (q.sub) {
+        subEl.textContent = q.sub;
+        subEl.classList.remove('hidden');
+      } else {
+        subEl.classList.add('hidden');
+      }
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = answers[currentQ] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 flex items-center gap-3 cursor-pointer' + (isSelected ? ' selected' : '');
+        btn.onclick = () => selectOption(idx);
+        btn.innerHTML = `
+          <span class="option-check flex items-center justify-center shrink-0 text-sm font-bold">${isSelected ? '✓' : ''}</span>
+          <span class="text-sm sm:text-[15px] leading-snug">${opt.text}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      document.getElementById('btn-prev').disabled = currentQ === 0;
+      const nextBtn = document.getElementById('btn-next');
+      nextBtn.disabled = answers[currentQ] === null;
+      nextBtn.textContent = currentQ === QUESTIONS.length - 1 ? 'РАССЧИТАТЬ ОРБИТУ →' : 'ДАЛЕЕ →';
+    }
+
+    function selectOption(idx) {
+      answers[currentQ] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (answers[currentQ] === null) return;
+      if (currentQ < QUESTIONS.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        calculateResult();
+      }
+    }
+
+    function calculateResult() {
+      const scores = { system: 0, people: 0, creative: 0, business: 0 };
+      const filters = {
+        friday: 'exhausted',
+        graph: '3-4 часа из дома, свободный график',
+        income: '100-150 тыс. ₽',
+        sabotage: 'apathy',
+        cost: 'burnout'
+      };
+
+      QUESTIONS.forEach((q, qIdx) => {
+        const opt = q.options[answers[qIdx]];
+        if (!opt) return;
+        if (opt.scores) {
+          Object.entries(opt.scores).forEach(([k, v]) => {
+            scores[k] += v;
+          });
+        }
+        if (opt.filterKey) {
+          filters[opt.filterKey] = opt.filterVal;
+        }
+      });
+
+      currentFilters = filters;
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const pairKey = sorted[0][0] + '_' + sorted[1][0];
+      currentProfile = PROFILES[pairKey] || PROFILES['system_creative'];
+
+      document.getElementById('result-title').textContent = currentProfile.title;
+      document.getElementById('result-xray').textContent =
+        'По твоим ответам видно, что сейчас ' + FRIDAY_TEXT[filters.friday] +
+        '. При этом твой реальный потенциал раскрывается в формате «' + filters.graph +
+        '» с ориентиром по доходу ' + filters.income + '.';
+
+      document.getElementById('professions-list').innerHTML = currentProfile.profs.map(p => `
+        <div class="p-4" style="background-color: #FFFFFF; border: 2px solid var(--ink);">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+            <div class="font-bold text-base" style="color: var(--ink);">${p.name}</div>
+            <span class="font-mono-tech text-xs font-bold px-2 py-0.5" style="color: var(--teal); background-color: rgba(35,83,104,0.12);">${p.salary}</span>
+          </div>
+          <p class="text-sm leading-relaxed" style="color: #2B3D4B;">${p.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('result-experience').textContent = currentProfile.exp;
+
+      document.getElementById('result-blindspot').textContent =
+        'В твоих ответах виден внутренний конфликт: ты целишься в доход ' + filters.income +
+        ' и график «' + filters.graph + '», но из-за сценария ' + SABOTAGE_TEXT[filters.sabotage] +
+        ' рискуешь прийти к ' + COST_TEXT[filters.cost] +
+        '. Из-за этого 80% попыток сменить сферу в одиночку заканчиваются возвратом на старую орбиту через 2 месяца. Экспресс-тест не расшифрует твою уникальную связку талантов и быта, здесь нужна живая глубинная диагностика.';
+
+      document.getElementById('plan-steps').innerHTML = currentProfile.plan.map((s, i) => `
+        <div class="flex items-start gap-3">
+          <span class="font-mono-tech text-xs font-bold px-2 py-0.5 shrink-0 mt-0.5" style="background-color: var(--ink); color: var(--cream);">0${i + 1}</span>
+          <span class="text-sm leading-relaxed font-medium" style="color: var(--ink);">${s}</span>
+        </div>
+      `).join('');
+
+      showScreen('screen-result');
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg, duration = 2600) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, duration);
+    }
+
+    function copyStrategy() {
+      if (!currentProfile) return;
+      const text = [
+        'Мой карьерный профиль 2027: ' + currentProfile.title,
+        'График: ' + currentFilters.graph,
+        'Цель по доходу: ' + currentFilters.income,
+        'Подходящие профессии:',
+        ...currentProfile.profs.map(p => '- ' + p.name + ' (' + p.salary + ')'),
+        'План на 14 дней:',
+        ...currentProfile.plan.map((s, i) => (i + 1) + '. ' + s)
+      ].join('\n');
+
+      copyTextToClipboard(text);
+      showToast('Стратегия скопирована!');
+    }
+
+    function openModal(offer) {
+      selectedOffer = offer;
+      const isTestDrive = offer === 'testDrive';
+      const badge = document.getElementById('modal-badge');
+      badge.textContent = isTestDrive ? 'ПРАКТИКА • 2 000 ₽' : 'ПРОФОРИЕНТАЦИЯ • 10 000 ₽';
+      badge.style.backgroundColor = isTestDrive ? '#235368' : '#C59A4B';
+      badge.style.color = isTestDrive ? '#FFFFFF' : '#0D1F2D';
+
+      document.getElementById('modal-title').textContent = isTestDrive
+        ? '5-дневный Тест-драйв удалённых профессий'
+        : 'Глубинная диагностика + 90 минут личного разбора';
+
+      document.getElementById('modal-desc').textContent = isTestDrive
+        ? 'Фиксируем спеццену 2 000 ₽ вместо 3 900 ₽. Нажми «Занять место», чтобы скопировать заявку для @nanaboika.'
+        : 'Фиксируем спеццену 10 000 ₽ вместо 15 000 ₽. Глубинная профориентация с учётом особенностей личности, талантов, мотивации и реального быта.';
+
+      document.getElementById('modal-info').textContent =
+        'Твой профиль (' + (currentProfile ? currentProfile.title : '') + '), выбранный график и цель по доходу автоматически подставятся в сообщение.';
+
+      const modal = document.getElementById('modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function sendApplication() {
+      const name = document.getElementById('user-name').value.trim();
+      const offerName = selectedOffer === 'testDrive'
+        ? '5-дневный Тест-драйв удалённых профессий (2 000 ₽ вместо 3 900 ₽)'
+        : 'Глубинная диагностика + 90 минут личного разбора (10 000 ₽ вместо 15 000 ₽)';
+
+      const lines = [
+        'Привет! Прошла экспресс-диагностику карьеры 2027.',
+        name ? 'Меня зовут: ' + name : '',
+        'Хочу записаться на: ' + offerName,
+        'Мой профиль: ' + (currentProfile ? currentProfile.title : ''),
+        'График: ' + (currentFilters.graph || ''),
+        'Цель по доходу: ' + (currentFilters.income || '')
+      ].filter(Boolean).join('\n');
+
+      const done = () => showToast('Заявка скопирована! Вставь её в переписку с @nanaboika', 3200);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(done).catch(() => {
+          copyTextToClipboard(lines);
+          done();
+        });
+      } else {
+        copyTextToClipboard(lines);
+        done();
+      }
+      closeModal();
+    }
+  </script>
+</body>
+</html>
