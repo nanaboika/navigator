@@ -521,10 +521,14 @@
                 <div class="tg-next-step">
                   <img src="avatar.jpg" alt="@nanaboika" class="tg-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                   <div class="tg-avatar-fallback">NB</div>
-                  <div>Оформи заявку и перейди в мой Telegram <strong>@nanaboika</strong> с готовым сообщением.</div>
+                  <div>Нажми на кнопку, чтобы сразу написать мне в Telegram: <strong>@nanaboika</strong>.</div>
                 </div>
-                <button type="button" onclick="openModal('testDrive')" class="btn-teal w-full py-3.5 px-4 font-poster text-base font-bold tracking-wider cursor-pointer">
-                  Попробовать за <span class="line-through opacity-75 font-normal">3 900 ₽</span> 2 000 ₽ →
+                <a href="https://t.me/nanaboika" target="_blank" rel="noopener noreferrer" class="btn-teal block text-center no-underline w-full py-3.5 px-4 font-poster text-base font-bold tracking-wider cursor-pointer">
+                  ПОПРОБОВАТЬ • <span class="line-through opacity-75 font-normal">3 900 ₽</span> 2 000 ₽ →<br />
+                  <span class="text-xs font-medium">Написать в Telegram</span>
+                </a>
+                <button type="button" onclick="openModal('testDrive')" class="btn-outline-dark w-full mt-3 py-2 px-3 font-poster text-xs font-bold tracking-wider cursor-pointer">
+                  Подготовить текст заявки
                 </button>
               </div>
             </div>
@@ -546,11 +550,15 @@
                 <div class="tg-next-step">
                   <img src="avatar.jpg" alt="@nanaboika" class="tg-avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                   <div class="tg-avatar-fallback">NB</div>
-                  <div>Оформи заявку и перейди в мой Telegram <strong>@nanaboika</strong> с готовым сообщением.</div>
+                  <div>Нажми на кнопку, чтобы сразу написать мне в Telegram: <strong>@nanaboika</strong>.</div>
                 </div>
-                <button type="button" onclick="openModal('consultation')" class="btn-teal w-full py-3 px-4 font-poster text-sm sm:text-[15px] font-bold leading-snug tracking-wider cursor-pointer">
+                <a href="https://t.me/nanaboika" target="_blank" rel="noopener noreferrer" class="btn-teal block text-center no-underline w-full py-3 px-4 font-poster text-sm sm:text-[15px] font-bold leading-snug tracking-wider cursor-pointer">
                   ВЫЙТИ НА ОРБИТУ<br />
-                  <span style="font-size:14px; font-weight:500;"><span class="line-through opacity-75 font-normal">15 000 ₽</span> 10 000 ₽ →</span>
+                  <span style="font-size:14px; font-weight:500;"><span class="line-through opacity-75 font-normal">15 000 ₽</span> 10 000 ₽ →</span><br />
+                  <span class="text-xs font-medium">Написать в Telegram</span>
+                </a>
+                <button type="button" onclick="openModal('consultation')" class="btn-outline-dark w-full mt-3 py-2 px-3 font-poster text-xs font-bold tracking-wider cursor-pointer">
+                  Подготовить текст заявки
                 </button>
               </div>
             </div>
@@ -583,13 +591,13 @@
 
       <div id="modal-info" class="text-xs leading-relaxed p-3 mb-4" style="color: #2B3D4B; background-color: rgba(197, 154, 75, 0.14); border: 1.5px solid var(--gold);"></div>
 
-      <button type="button" onclick="sendApplication()" class="btn-teal w-full py-3.5 font-poster text-lg font-bold tracking-wider cursor-pointer">
-        ОТКРЫТЬ TELEGRAM →
-      </button>
-      <button type="button" onclick="copyApplication()" class="btn-outline-dark w-full py-2.5 mt-3 font-poster text-sm font-bold tracking-wider cursor-pointer">
+      <button type="button" onclick="copyApplication()" class="btn-outline-dark w-full py-2.5 mb-3 font-poster text-sm font-bold tracking-wider cursor-pointer">
         Скопировать текст заявки
       </button>
-      <p class="text-xs leading-relaxed mt-2" style="color: #2B3D4B;">Сообщение не отправляется автоматически — его можно проверить и отправить в Telegram.</p>
+      <a href="https://t.me/nanaboika" target="_blank" rel="noopener noreferrer" class="btn-teal block text-center no-underline w-full py-3.5 font-poster text-lg font-bold tracking-wider cursor-pointer">
+        ОТКРЫТЬ TELEGRAM →
+      </a>
+      <p class="text-xs leading-relaxed mt-2" style="color: #2B3D4B;">Вставь скопированный текст в переписку с @nanaboika и отправь сообщение, чтобы записаться.</p>
     </div>
   </div>
 
@@ -1114,7 +1122,7 @@
         : 'Фиксируем спеццену 10 000 ₽ вместо 15 000 ₽. Открой Telegram, чтобы отправить заявку @nanaboika на глубинную диагностику.';
 
       document.getElementById('modal-info').textContent =
-        'Твой профиль (' + (currentProfile ? currentProfile.title : '') + '), выбранный график и цель по доходу автоматически подставятся в сообщение.';
+        'Твой профиль (' + (currentProfile ? currentProfile.title : '') + '), выбранный график и цель по доходу включены в текст заявки. Скопируй его и открой Telegram.';
 
       const modal = document.getElementById('modal');
       modal.classList.remove('hidden');
@@ -1143,14 +1151,6 @@
       ].filter(Boolean).join('\n');
     }
 
-    function sendApplication() {
-      const lines = buildApplication();
-      // Telegram's public username link pre-fills the draft; only the visitor can send it.
-      const url = 'https://t.me/nanaboika?text=' + encodeURIComponent(lines);
-      closeModal();
-      window.location.assign(url);
-    }
-
     function copyApplication() {
       const lines = buildApplication();
       const done = () => showToast('Заявка скопирована! Вставь её в переписку с @nanaboika', 3200);
@@ -1158,7 +1158,7 @@
         if (copyTextToClipboard(lines)) {
           done();
         } else {
-          showToast('Не удалось скопировать. Нажми «Открыть Telegram» для готового сообщения.', 3800);
+          showToast('Не удалось скопировать. Открой Telegram и напиши @nanaboika вручную.', 3800);
         }
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
