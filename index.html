@@ -494,6 +494,23 @@
           </button>
         </div>
 
+        <!-- Бесплатная карьерная карта: ссылка выбирается по результату диагностики. -->
+        <div class="poster-card-gold p-5 sm:p-7 text-center" id="career-map-card">
+          <span class="inline-block font-mono-tech text-[11px] font-bold uppercase px-3 py-1.5 mb-3" style="background-color: var(--terracotta); color: var(--cream);">
+            ПОДАРОК • БЕСПЛАТНО
+          </span>
+          <p class="font-poster text-xl sm:text-2xl font-bold leading-tight mb-2" style="color: var(--ink);">
+            Твоя карьерная карта в PDF
+          </p>
+          <p class="text-sm sm:text-base leading-relaxed mb-5" style="color: #2B3D4B;">
+            5 профессий, реальные вакансии, готовые маршруты перехода и полезные ресурсы. Всё уже собрано в PDF — без заданий.
+          </p>
+          <a id="career-map-link" href="https://t.me/nanaboikawork/251" target="_blank" rel="noopener noreferrer" class="btn-terracotta block w-full text-center no-underline py-4 px-4 font-poster text-xl sm:text-2xl font-bold leading-snug tracking-wide cursor-pointer">
+            Забери свою карьерную карту бесплатно →
+          </a>
+          <p class="text-xs mt-3" style="color: #2B3D4B;">Откроется пост с твоим PDF в Telegram.</p>
+        </div>
+
         <!-- 6. Монетизация (ровно 2 тарифа) -->
         <div class="pt-3">
           <h3 class="font-poster text-2xl font-bold text-center mb-2" style="color: var(--cream);">
@@ -897,6 +914,17 @@
       }
     };
 
+    const CAREER_MAP_URLS = Object.freeze({
+      system_creative: 'https://t.me/nanaboikawork/251',
+      system_business: 'https://t.me/nanaboikawork/252',
+      system_people: 'https://t.me/nanaboikawork/253',
+      people_creative: 'https://t.me/nanaboikawork/254',
+      people_business: 'https://t.me/nanaboikawork/255',
+      people_system: 'https://t.me/nanaboikawork/256',
+      creative_business: 'https://t.me/nanaboikawork/257',
+      business_system: 'https://t.me/nanaboikawork/258'
+    });
+
     const FRIDAY_TEXT = {
       exhausted: 'ты приходишь к вечеру пятницы полностью выжатым(ой), когда нет сил даже на близких',
       anger: 'к вечеру пятницы накапливается раздражение от того, что сил уходит много, а денег и смысла больше не становится',
@@ -1029,8 +1057,10 @@
       currentFilters = filters;
       const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
       const pairKey = sorted[0][0] + '_' + sorted[1][0];
-      currentProfile = PROFILES[pairKey] || PROFILES['system_creative'];
+      const profileKey = Object.prototype.hasOwnProperty.call(PROFILES, pairKey) ? pairKey : 'system_creative';
+      currentProfile = PROFILES[profileKey];
 
+      document.getElementById('career-map-link').href = CAREER_MAP_URLS[profileKey];
       document.getElementById('result-title').textContent = currentProfile.title;
       document.getElementById('result-xray').textContent =
         'По твоим ответам видно, что сейчас ' + FRIDAY_TEXT[filters.friday] +
